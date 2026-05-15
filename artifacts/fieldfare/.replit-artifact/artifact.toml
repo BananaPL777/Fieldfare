@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Fieldfare"
+version = "1.0.0"
+id = "artifacts/fieldfare"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21388
+
+[services.development]
+run = "pnpm --filter @workspace/fieldfare run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fieldfare", "run", "build" ]
+publicDir = "artifacts/fieldfare/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21388"
+BASE_PATH = "/"
