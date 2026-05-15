@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -39,12 +41,6 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-
   --color-sidebar: hsl(var(--sidebar));
   --color-sidebar-foreground: hsl(var(--sidebar-foreground));
   --color-sidebar-border: hsl(var(--sidebar-border));
@@ -71,77 +67,58 @@
   --button-outline: rgba(0,0,0, .10);
   --badge-outline: rgba(0,0,0, .05);
 
-  /* Automatic computation of border around primary / danger buttons */
-  --opaque-button-border-intensity: -8; /* In terms of percentages */
+  --opaque-button-border-intensity: -8;
 
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: red; /*replace with H S L */
+  --background: 41 35% 92%; /* #F4EFE4 */
+  --foreground: 148 25% 14%; /* #1A2B22 */
+  --border: 145 23% 72%; /* #A8C9B6 */
+  
+  --card: 41 35% 94%;
+  --card-foreground: 148 25% 14%;
+  --card-border: 145 23% 72%;
+  
+  --sidebar: 41 35% 92%;
+  --sidebar-foreground: 148 25% 14%;
+  --sidebar-border: 145 23% 72%;
+  --sidebar-primary: 146 24% 19%;
+  --sidebar-primary-foreground: 41 35% 92%;
+  --sidebar-accent: 38 41% 62%;
+  --sidebar-accent-foreground: 148 25% 14%;
+  --sidebar-ring: 146 24% 19%;
 
-  --foreground: red; /*replace with H S L */
+  --popover: 41 35% 92%;
+  --popover-foreground: 148 25% 14%;
+  --popover-border: 145 23% 72%;
 
-  --border: red; /*replace with H S L */
+  --primary: 146 24% 19%; /* #243B2E */
+  --primary-foreground: 41 35% 92%; /* #F4EFE4 */
 
-  --card: red; /*replace with H S L */
+  --secondary: 145 23% 72%; /* #A8C9B6 */
+  --secondary-foreground: 148 25% 14%;
 
-  --card-foreground: red; /*replace with H S L */
+  --muted: 145 23% 72%;
+  --muted-foreground: 146 24% 19%;
 
-  --card-border: red; /*replace with H S L */
+  --accent: 38 41% 62%; /* #C4A87A */
+  --accent-foreground: 148 25% 14%;
 
-  --sidebar: red; /*replace with H S L */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 41 35% 92%;
 
-  --sidebar-foreground: red; /*replace with H S L */
+  --input: 145 23% 72%;
+  --ring: 146 24% 19%;
+  
+  --chart-1: 146 24% 19%;
+  --chart-2: 38 41% 62%;
+  --chart-3: 145 23% 72%;
+  --chart-4: 148 25% 14%;
+  --chart-5: 41 35% 92%;
 
-  --sidebar-border: red; /*replace with H S L */
-
-  --sidebar-primary: red; /*replace with H S L */
-
-  --sidebar-primary-foreground: red; /*replace with H S L */
-
-  --sidebar-accent: red; /*replace with H S L */
-
-  --sidebar-accent-foreground: red; /*replace with H S L */
-
-  --sidebar-ring: red; /*replace with H S L */
-
-  --popover: red; /*replace with H S L */
-
-  --popover-foreground: red; /*replace with H S L */
-
-  --popover-border: red; /*replace with H S L */
-
-  --primary: red; /*replace with H S L */
-
-  --primary-foreground: red; /*replace with H S L */
-
-  --secondary: red; /*replace with H S L */
-
-  --secondary-foreground: red; /*replace with H S L */
-
-  --muted: red; /*replace with H S L */
-
-  --muted-foreground: red; /*replace with H S L */
-
-  --accent: red; /*replace with H S L */
-
-  --accent-foreground: red; /*replace with H S L */
-
-  --destructive: red; /*replace with H S L */
-
-  --destructive-foreground: red; /*replace with H S L */
-
-  --input: red; /*replace with H S L */
-  --ring: red; /*replace with H S L */
-  --chart-1: red; /*replace with H S L */
-  --chart-2: red; /*replace with H S L */
-  --chart-3: red; /*replace with H S L */
-  --chart-4: red; /*replace with H S L */
-  --chart-5: red; /*replace with H S L */
-
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: Georgia, serif;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Playfair Display', serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00); /*replace with H S L */

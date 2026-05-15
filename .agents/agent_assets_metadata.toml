@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "UciguFSTWFK4yyISITcVG"
+uri = "file://artifacts/fieldfare/public/personas/van-lifers.png"
+type = "image"
+title = "Van-lifer eating meal at sunset"
+
+[[generated]]
+id = "OvXLXvV05M3cT29sezpUi"
+uri = "file://artifacts/fieldfare/public/personas/hikers.png"
+type = "image"
+title = "Hiker resting on trail"
+
+[[generated]]
+id = "0d7Qon-KHi178SbiYnrEO"
+uri = "file://artifacts/fieldfare/public/personas/preppers.png"
+type = "image"
+title = "Prepper organizing gear"
+
+[[generated]]
+id = "sHVfrWoMvz5Znlf6xid_j"
+uri = "file://artifacts/fieldfare/public/personas/hunters.png"
+type = "image"
+title = "Hunter in the woods"
+
+[[generated]]
+id = "SWmn50uchjTFpR5QPRL8l"
+uri = "file://artifacts/fieldfare/public/personas/students.png"
+type = "image"
+title = "Student with backpack"
+
+[[generated]]
+id = "YRyAsmaORo6DhxUGHKwNW"
+uri = "file://artifacts/fieldfare/public/personas/travellers.png"
+type = "image"
+title = "Traveller at train station"

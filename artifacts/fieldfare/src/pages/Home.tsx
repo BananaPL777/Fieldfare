@@ -1,0 +1,150 @@
+import React from 'react';
+import { Link } from 'wouter';
+import { Button } from '../components/ui/button';
+import { motion } from 'framer-motion';
+
+export default function Home() {
+  return (
+    <div className="flex flex-col w-full">
+      {/* Hero Section */}
+      <section className="relative min-h-[80vh] flex items-center justify-center bg-muted overflow-hidden">
+        <div className="absolute inset-0 bg-primary/5 mix-blend-multiply"></div>
+        {/* Placeholder image background */}
+        <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b')] bg-cover bg-center"></div>
+        
+        <div className="container relative z-10 mx-auto px-4 py-20 text-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="max-w-3xl mx-auto space-y-6"
+          >
+            {/* Placeholder tagline */}
+            <h1 className="font-serif text-5xl md:text-7xl font-bold tracking-tight text-foreground">
+              Your next meal, wherever the trail leads.
+            </h1>
+            <p className="text-xl md:text-2xl text-foreground/80 max-w-2xl mx-auto">
+              Premium ration packs for the civilian market. Reliable, high-calorie food when you don't have a kitchen.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+              <Button asChild size="lg" className="w-full sm:w-auto font-serif text-lg px-8 py-6 rounded-none">
+                <Link href="/shop">Shop packs</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto font-serif text-lg px-8 py-6 rounded-none bg-transparent hover:bg-foreground/5 border-foreground/20">
+                <Link href="/shop">Find my pack</Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="bg-accent text-accent-foreground py-6 border-y border-accent-foreground/10">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-16 font-medium text-sm md:text-base tracking-wider uppercase">
+            <span>2,400+ kcal per day pack</span>
+            <span className="hidden md:block opacity-50">•</span>
+            <span>5-year shelf life</span>
+            <span className="hidden md:block opacity-50">•</span>
+            <span>4 dietary variations</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Range */}
+      <section id="how-it-works" className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <h2 className="font-serif text-4xl font-bold mb-4">A pack for every trail</h2>
+            <p className="text-muted-foreground text-lg">Choose from our four core dietary variations, built to keep you moving regardless of your requirements.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: 'Standard', desc: 'The balanced classic. High carb, high protein.', price: 10 },
+              { title: 'High Protein', desc: 'Extra recovery for demanding days.', price: 12 },
+              { title: 'Keto', desc: 'Fat-adapted fuel without the crash.', price: 13 },
+              { title: 'Coeliac', desc: 'Certified gluten-free energy.', price: 12 },
+            ].map((pack) => (
+              <Link key={pack.title} href={`/shop?variation=${pack.title.toLowerCase().replace(' ', '-')}`} className="group block">
+                <div className="bg-card border border-border p-8 h-full flex flex-col transition-all hover:border-primary/50 hover:shadow-lg rounded-2xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+                  </div>
+                  <h3 className="font-serif text-2xl font-bold mb-3">{pack.title}</h3>
+                  <p className="text-muted-foreground flex-grow mb-8">{pack.desc}</p>
+                  <div className="mt-auto">
+                    <span className="text-sm font-medium uppercase tracking-wider text-primary">From €{pack.price}</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lifestyle Grid */}
+      <section id="for-who" className="py-24 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <h2 className="font-serif text-4xl font-bold mb-4">Who is Fieldfare for?</h2>
+            <p className="text-primary-foreground/80 text-lg">Everyday people who need reliable food without a kitchen.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { name: 'Van-lifers', img: '/personas/van-lifers.png', sub: 'Eat well at every sunset stop.' },
+              { name: 'Hikers', img: '/personas/hikers.png', sub: 'Lightweight. High calorie. Trail-ready.' },
+              { name: 'Preppers', img: '/personas/preppers.png', sub: '5-year shelf life. Ready when you are.' },
+              { name: 'Hunters & Anglers', img: '/personas/hunters.png', sub: 'Long days out. No time to cook.' },
+              { name: 'Students', img: '/personas/students.png', sub: 'Drop one in the bag. A proper meal, anywhere.' },
+              { name: 'Travellers', img: '/personas/travellers.png', sub: 'No kitchen? No problem.' },
+            ].map((persona) => (
+              <div key={persona.name} className="relative group aspect-[3/4] overflow-hidden rounded-xl">
+                <img 
+                  src={persona.img} 
+                  alt={persona.name} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 p-8 w-full text-white">
+                  <h3 className="font-serif text-3xl font-bold mb-2">{persona.name}</h3>
+                  <p className="text-white/80 font-medium">{persona.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="font-serif text-4xl font-bold mb-16 text-center">Don't just take our word for it</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { text: "I kept three days worth of Fieldfare in my van during a winter trip through Scotland. Heating up a proper meal in 10 minutes when it was freezing outside was a game changer.", name: "Sarah M.", use: "Van-lifer" },
+              { text: "The Keto packs are incredible. Finally a ration pack that doesn't rely entirely on cheap carbs. The macros are spot on for my weekend hikes.", name: "David T.", use: "Hiker" },
+              { text: "I bought a month's supply for my emergency prep kit. The packaging is robust, the shelf life is genuine, and surprisingly, they actually taste like real food.", name: "James K.", use: "Preparedness" }
+            ].map((test, i) => (
+              <div key={i} className="bg-card border border-border p-8 rounded-2xl relative">
+                <div className="text-accent mb-6">
+                  <svg className="w-8 h-8 opacity-50" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8c0-1.1.9-2 2-2V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-1.1.9-2 2-2V8z"/></svg>
+                </div>
+                <p className="text-lg mb-8 italic">"{test.text}"</p>
+                <div className="flex items-center gap-3 mt-auto">
+                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold">{test.name[0]}</div>
+                  <div>
+                    <div className="font-bold">{test.name}</div>
+                    <div className="text-sm text-muted-foreground">{test.use}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
