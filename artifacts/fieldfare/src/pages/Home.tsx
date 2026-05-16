@@ -59,36 +59,23 @@ export default function Home() {
             <p className="text-muted-foreground text-lg">Six dietary variations, built to keep you moving regardless of your needs or restrictions.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {([
-              { key: 'standard',           label: 'Standard',      tag: 'Balanced macros',         icon: '⚖️', desc: 'The balanced classic. Reliable macros for any kind of day out.',        from: 10 },
-              { key: 'high-protein',       label: 'High Protein',  tag: '40%+ protein',            icon: '💪', desc: 'Extra protein for hard days. Formulated for athletes and heavy work.',  from: 12 },
-              { key: 'keto',               label: 'Keto',          tag: '<20g net carbs',          icon: '🥑', desc: 'Fat-adapted fuel without the crash. Low carb, high performance.',       from: 13 },
-              { key: 'coeliac',            label: 'Coeliac',       tag: 'Certified gluten-free',   icon: '🌾', desc: 'Certified gluten-free. No compromise on safety or taste.',              from: 12 },
-              { key: 'lactose-intolerant', label: 'Lactose Free',  tag: 'Completely dairy-free',   icon: '🥛', desc: 'All the nutrition, none of the dairy. Fully lactose-free rations.',      from: 11 },
-              { key: 'vegan',              label: 'Vegan',         tag: '100% plant-based',        icon: '🌱', desc: 'Entirely plant-based field rations. No animal products, no compromise.', from: 11 },
+              { key: 'standard',           label: 'Standard',      tag: 'Balanced macros',       icon: '⚖️', from: 10 },
+              { key: 'high-protein',       label: 'High Protein',  tag: '40%+ protein',          icon: '💪', from: 12 },
+              { key: 'keto',               label: 'Keto',          tag: '<20g net carbs',        icon: '🥑', from: 13 },
+              { key: 'coeliac',            label: 'Coeliac',       tag: 'Certified gluten-free', icon: '🌾', from: 12 },
+              { key: 'lactose-intolerant', label: 'Lactose Free',  tag: 'Dairy-free',            icon: '🥛', from: 11 },
+              { key: 'vegan',              label: 'Vegan',         tag: '100% plant-based',      icon: '🌱', from: 11 },
             ] as const).map((pack) => (
               <Link key={pack.key} href={`/shop/6h-${pack.key}`} className="group block">
-                <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-primary/40 hover:shadow-md transition-all">
-                  <div className="aspect-[16/9] bg-muted/40 flex flex-col items-center justify-center text-muted-foreground gap-2">
-                    <span className="text-5xl">{pack.icon}</span>
-                    <span className="font-serif text-xs tracking-wide opacity-50">Fieldfare</span>
+                <div className="bg-card border border-border rounded-xl px-5 py-4 flex items-center gap-4 hover:border-primary/40 hover:shadow-sm transition-all">
+                  <span className="text-3xl flex-shrink-0">{pack.icon}</span>
+                  <div className="flex-grow min-w-0">
+                    <div className="font-serif font-bold text-base leading-tight">{pack.label}</div>
+                    <div className="text-xs text-muted-foreground font-sans mt-0.5">{pack.tag} · from <span className="font-semibold text-foreground">€{pack.from}</span></div>
                   </div>
-                  <div className="p-5 flex flex-col gap-3 flex-grow">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-widest font-semibold text-primary font-sans">{pack.tag}</span>
-                      <h3 className="font-serif text-xl font-bold mt-0.5">{pack.label}</h3>
-                      <p className="text-sm text-muted-foreground font-sans mt-1 leading-snug line-clamp-2">{pack.desc}</p>
-                    </div>
-                    <div className="mt-auto pt-3 border-t border-border/60 flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground font-sans">
-                        From <span className="font-semibold text-foreground font-serif">€{pack.from}.00</span>
-                      </span>
-                      <span className="text-sm font-sans text-primary group-hover:underline underline-offset-4 transition-all">
-                        Choose packs →
-                      </span>
-                    </div>
-                  </div>
+                  <span className="text-sm font-sans text-primary opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">→</span>
                 </div>
               </Link>
             ))}
