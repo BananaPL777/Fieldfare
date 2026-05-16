@@ -35,10 +35,12 @@ function parseProductId(id: string): { size: string; variation: string } | null 
 }
 
 const VARIATION_LABELS: Record<string, string> = {
-  'standard':     'Standard',
-  'high-protein': 'High Protein',
-  'keto':         'Keto',
-  'coeliac':      'Coeliac',
+  'standard':           'Standard',
+  'high-protein':       'High Protein',
+  'keto':               'Keto',
+  'coeliac':            'Coeliac',
+  'lactose-intolerant': 'Lactose Free',
+  'vegan':              'Vegan',
 };
 
 export default function ProductDetail() {
@@ -220,7 +222,19 @@ export default function ProductDetail() {
 
           {/* Price + quantity + add to cart */}
           <div className="flex flex-col gap-3">
-            <span className="font-serif text-3xl font-bold">€{product.priceEur.toFixed(2)}</span>
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <span className="font-serif text-3xl font-bold">€{product.priceEur.toFixed(2)}</span>
+              {product.discountPct && product.originalPriceEur && (
+                <>
+                  <span className="text-lg text-muted-foreground line-through font-sans">
+                    €{product.originalPriceEur.toFixed(2)}
+                  </span>
+                  <span className="text-sm font-sans font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">
+                    {product.discountPct}% off
+                  </span>
+                </>
+              )}
+            </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center border border-border rounded-xl overflow-hidden h-12 w-28 flex-shrink-0">
                 <button

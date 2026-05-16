@@ -44,7 +44,7 @@ paths:
           required: false
           schema:
             type: string
-            enum: [standard, high-protein, keto, coeliac]
+            enum: [standard, high-protein, keto, coeliac, lactose-intolerant, vegan]
         - name: type
           in: query
           required: false
@@ -180,9 +180,13 @@ components:
           enum: [6h, 12h, day, 3day, 7day, 30day]
         variation:
           type: string
-          enum: [standard, high-protein, keto, coeliac]
+          enum: [standard, high-protein, keto, coeliac, lactose-intolerant, vegan]
         priceEur:
           type: number
+        originalPriceEur:
+          type: ["number", "null"]
+        discountPct:
+          type: ["integer", "null"]
         kcal:
           type: integer
         description:

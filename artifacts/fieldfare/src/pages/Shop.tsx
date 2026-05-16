@@ -20,7 +20,7 @@ const DIETS = [
   {
     key: 'keto',
     label: 'Keto',
-    tag: '<20g net carbs/day',
+    tag: '<20g net carbs',
     icon: '🥑',
     description: 'Low-carb, high-fat field nutrition for those running on ketones in and out of the wild.',
     from: 13,
@@ -32,6 +32,22 @@ const DIETS = [
     icon: '🌾',
     description: 'Fully certified gluten-free. No compromise on safety or taste for coeliac adventurers.',
     from: 12,
+  },
+  {
+    key: 'lactose-intolerant',
+    label: 'Lactose Free',
+    tag: 'Completely dairy-free',
+    icon: '🥛',
+    description: 'All the nutrition, none of the dairy. Formulated for those with lactose intolerance.',
+    from: 11,
+  },
+  {
+    key: 'vegan',
+    label: 'Vegan',
+    tag: '100% plant-based',
+    icon: '🌱',
+    description: 'Entirely plant-based field rations. No animal products, no compromise on calories.',
+    from: 11,
   },
 ] as const;
 
@@ -45,12 +61,11 @@ export default function Shop() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {DIETS.map((diet) => (
           <Link key={diet.key} href={`/shop/6h-${diet.key}`} className="group block">
             <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-primary/40 hover:shadow-md transition-all">
-              {/* Image placeholder */}
-              <div className="aspect-[4/3] bg-muted/40 flex flex-col items-center justify-center text-muted-foreground gap-2">
+              <div className="aspect-[16/9] bg-muted/40 flex flex-col items-center justify-center text-muted-foreground gap-2">
                 <span className="text-5xl">{diet.icon}</span>
                 <span className="font-serif text-xs tracking-wide opacity-50">Fieldfare</span>
               </div>

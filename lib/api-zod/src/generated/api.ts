@@ -21,7 +21,7 @@ export const HealthCheckResponse = zod.object({
  * @summary List all products
  */
 export const ListProductsQueryParams = zod.object({
-  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac']).optional(),
+  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac', 'lactose-intolerant', 'vegan']).optional(),
   "type": zod.enum(['single', 'bundle']).optional()
 })
 
@@ -30,8 +30,10 @@ export const ListProductsResponseItem = zod.object({
   "name": zod.string(),
   "type": zod.enum(['single', 'bundle']),
   "size": zod.enum(['6h', '12h', 'day', '3day', '7day', '30day']),
-  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac']),
+  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac', 'lactose-intolerant', 'vegan']),
   "priceEur": zod.number(),
+  "originalPriceEur": zod.number().nullish(),
+  "discountPct": zod.number().nullish(),
   "kcal": zod.number(),
   "description": zod.string(),
   "allergens": zod.string(),
@@ -55,8 +57,10 @@ export const GetProductResponse = zod.object({
   "name": zod.string(),
   "type": zod.enum(['single', 'bundle']),
   "size": zod.enum(['6h', '12h', 'day', '3day', '7day', '30day']),
-  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac']),
+  "variation": zod.enum(['standard', 'high-protein', 'keto', 'coeliac', 'lactose-intolerant', 'vegan']),
   "priceEur": zod.number(),
+  "originalPriceEur": zod.number().nullish(),
+  "discountPct": zod.number().nullish(),
   "kcal": zod.number(),
   "description": zod.string(),
   "allergens": zod.string(),

@@ -16,6 +16,10 @@ export interface Product {
   size: ProductSize;
   variation: ProductVariation;
   priceEur: number;
+  /** @nullable */
+  originalPriceEur?: number | null;
+  /** @nullable */
+  discountPct?: number | null;
   kcal: number;
   description: string;
   allergens: string;

@@ -14,4 +14,6 @@ export const ProductVariation = {
   'high-protein': 'high-protein',
   keto: 'keto',
   coeliac: 'coeliac',
+  'lactose-intolerant': 'lactose-intolerant',
+  vegan: 'vegan',
 } as const;

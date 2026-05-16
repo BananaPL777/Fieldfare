@@ -37,6 +37,8 @@ export const ProductVariation = {
   'high-protein': 'high-protein',
   keto: 'keto',
   coeliac: 'coeliac',
+  'lactose-intolerant': 'lactose-intolerant',
+  vegan: 'vegan',
 } as const;
 
 export interface Product {
@@ -46,6 +48,10 @@ export interface Product {
   size: ProductSize;
   variation: ProductVariation;
   priceEur: number;
+  /** @nullable */
+  originalPriceEur?: number | null;
+  /** @nullable */
+  discountPct?: number | null;
   kcal: number;
   description: string;
   allergens: string;
@@ -176,6 +182,8 @@ export const ListProductsVariation = {
   'high-protein': 'high-protein',
   keto: 'keto',
   coeliac: 'coeliac',
+  'lactose-intolerant': 'lactose-intolerant',
+  vegan: 'vegan',
 } as const;
 
 export type ListProductsType = typeof ListProductsType[keyof typeof ListProductsType];
