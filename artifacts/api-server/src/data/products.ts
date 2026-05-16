@@ -210,8 +210,7 @@ for (const variation of VARIATIONS) {
   // Bundles — apply discount
   for (const bundle of BUNDLE_SIZES) {
     const originalPrice = bundle.prices[variation.key];
-    const discountedPrice =
-      Math.round(originalPrice * (1 - bundle.discountPct / 100) * 100) / 100;
+    const discountedPrice = Math.round(originalPrice * (1 - bundle.discountPct / 100));
     const kcal = bundle.kcalBase["day"];
     products.push({
       id: `${bundle.size}-${variation.key}`,
