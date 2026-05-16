@@ -10,7 +10,7 @@ import { useToast } from '../hooks/use-toast';
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
-  const { data: product, isLoading, isError } = useGetProduct(id!, { query: { enabled: !!id } });
+  const { data: product, isLoading, isError } = useGetProduct(id ?? "");
   const { addItem } = useCart();
   const { toast } = useToast();
 

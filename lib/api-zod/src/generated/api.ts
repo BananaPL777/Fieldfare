@@ -108,6 +108,25 @@ export const SubmitExitQuestionnaireResponse = zod.object({
 
 
 /**
+ * @summary Get all exit questionnaire submissions with variant split stats
+ */
+export const GetAdminSubmissionsResponse = zod.object({
+  "submissions": zod.array(zod.object({
+  "id": zod.number(),
+  "variant": zod.enum(['base', 'morphing']),
+  "answers": zod.array(zod.object({
+  "questionId": zod.string(),
+  "answer": zod.string()
+})),
+  "createdAt": zod.string()
+})),
+  "total": zod.number(),
+  "baseCount": zod.number(),
+  "morphingCount": zod.number()
+})
+
+
+/**
  * @summary Create a mock order
  */
 export const CreateOrderBody = zod.object({

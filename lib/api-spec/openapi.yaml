@@ -16,6 +16,8 @@ tags:
     description: Entry and exit questionnaire operations
   - name: orders
     description: Order operations
+  - name: admin
+    description: Admin dashboard operations
 paths:
   /healthz:
     get:
@@ -117,6 +119,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SubmitResult"
+
+  /admin/submissions:
+    get:
+      operationId: getAdminSubmissions
+      tags: [admin]
+      summary: Get all exit questionnaire submissions with variant split stats
+      responses:
+        "200":
+          description: Submissions and analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSubmissionsResponse"
+        "500":
+          description: Server error
 
   /orders:
     post:
@@ -254,6 +271,43 @@ components:
       properties:
         success:
           type: boolean
+
+    AdminSubmission:
+      type: object
+      required: [id, variant, answers, createdAt]
+      properties:
+        id:
+          type: integer
+        variant:
+          type: string
+          enum: [base, morphing]
+        answers:
+          type: array
+          items:
+            type: object
+            required: [questionId, answer]
+            properties:
+              questionId:
+                type: string
+              answer:
+                type: string
+        createdAt:
+          type: string
+
+    AdminSubmissionsResponse:
+      type: object
+      required: [submissions, total, baseCount, morphingCount]
+      properties:
+        submissions:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminSubmission"
+        total:
+          type: integer
+        baseCount:
+          type: integer
+        morphingCount:
+          type: integer
 
     CartItem:
       type: object

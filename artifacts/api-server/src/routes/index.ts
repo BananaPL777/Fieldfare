@@ -3,6 +3,7 @@ import healthRouter from "./health";
 import productsRouter from "./products";
 import questionnaireRouter from "./questionnaire";
 import ordersRouter from "./orders";
+import adminRouter from "./admin";
 
 const router: IRouter = Router();
 
@@ -10,5 +11,6 @@ router.use(healthRouter);
 router.use("/products", productsRouter);
 router.use("/questionnaire", questionnaireRouter);
 router.use("/orders", ordersRouter);
+router.use("/admin", adminRouter);
 
 export default router;

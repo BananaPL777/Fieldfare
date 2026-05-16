@@ -114,6 +114,33 @@ export interface SubmitResult {
   success: boolean;
 }
 
+export type AdminSubmissionVariant = typeof AdminSubmissionVariant[keyof typeof AdminSubmissionVariant];
+
+
+export const AdminSubmissionVariant = {
+  base: 'base',
+  morphing: 'morphing',
+} as const;
+
+export type AdminSubmissionAnswersItem = {
+  questionId: string;
+  answer: string;
+};
+
+export interface AdminSubmission {
+  id: number;
+  variant: AdminSubmissionVariant;
+  answers: AdminSubmissionAnswersItem[];
+  createdAt: string;
+}
+
+export interface AdminSubmissionsResponse {
+  submissions: AdminSubmission[];
+  total: number;
+  baseCount: number;
+  morphingCount: number;
+}
+
 export interface CartItem {
   productId: string;
   quantity: number;

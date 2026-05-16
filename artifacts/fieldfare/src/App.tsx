@@ -13,7 +13,9 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import FAQ from "./pages/FAQ";
 import About from "./pages/About";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/not-found";
+import { SITE_CONFIG } from "./config";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,9 @@ function Router() {
       <Route path="/checkout" component={Checkout} />
       <Route path="/faq" component={FAQ} />
       <Route path="/about" component={About} />
+      {SITE_CONFIG.adminDashboardEnabled && (
+        <Route path="/admin" component={Admin} />
+      )}
       <Route component={NotFound} />
     </Switch>
   );

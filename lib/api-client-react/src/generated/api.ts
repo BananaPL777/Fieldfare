@@ -20,6 +20,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AdminSubmissionsResponse,
   ChatInput,
   ChatResponse,
   ExitQuestionnaireInput,
@@ -423,6 +424,83 @@ export const useSubmitExitQuestionnaire = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getSubmitExitQuestionnaireMutationOptions(options));
     }
+
+export const getGetAdminSubmissionsUrl = () => {
+
+
+
+
+  return `/api/admin/submissions`
+}
+
+/**
+ * @summary Get all exit questionnaire submissions with variant split stats
+ */
+export const getAdminSubmissions = async ( options?: RequestInit): Promise<AdminSubmissionsResponse> => {
+
+  return customFetch<AdminSubmissionsResponse>(getGetAdminSubmissionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAdminSubmissionsQueryKey = () => {
+    return [
+    `/api/admin/submissions`
+    ] as const;
+    }
+
+
+export const getGetAdminSubmissionsQueryOptions = <TData = Awaited<ReturnType<typeof getAdminSubmissions>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAdminSubmissions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAdminSubmissionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAdminSubmissions>>> = ({ signal }) => getAdminSubmissions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAdminSubmissions>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetAdminSubmissionsQueryResult = NonNullable<Awaited<ReturnType<typeof getAdminSubmissions>>>
+export type GetAdminSubmissionsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get all exit questionnaire submissions with variant split stats
+ */
+
+export function useGetAdminSubmissions<TData = Awaited<ReturnType<typeof getAdminSubmissions>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getAdminSubmissions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetAdminSubmissionsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getCreateOrderUrl = () => {
 
