@@ -6,6 +6,7 @@ import { Separator } from '../components/ui/separator';
 import { Skeleton } from '../components/ui/skeleton';
 import { useToast } from '../hooks/use-toast';
 import { motion, AnimatePresence } from 'framer-motion';
+import RationPackImage from '../components/RationPackImage';
 
 type PackType = 'single' | 'bundle';
 type SingleSize = '6h' | '12h' | 'day';
@@ -140,14 +141,20 @@ export default function ProductDetail() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-        {/* Image */}
-        <div className="aspect-square bg-muted rounded-3xl overflow-hidden border border-border flex items-center justify-center text-muted-foreground/20 font-serif text-4xl">
-          {product.imageUrl ? (
-            <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
-          ) : (
-            'Fieldfare'
-          )}
-        </div>
+        {/* Pack image — live SVG, updates with size + variation */}
+        <motion.div
+          key={`${selectedSize}-${variation}`}
+          initial={{ opacity: 0.7, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.25 }}
+          className="aspect-square rounded-3xl overflow-hidden border border-border bg-muted/20 p-5"
+        >
+          <RationPackImage
+            size={selectedSize}
+            variation={variation}
+            kcal={product.kcal}
+          />
+        </motion.div>
 
         {/* Details column */}
         <div className="flex flex-col gap-6">
