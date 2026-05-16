@@ -46,7 +46,7 @@ export default function Home() {
             <span className="hidden md:block opacity-50">•</span>
             <span>5-year shelf life</span>
             <span className="hidden md:block opacity-50">•</span>
-            <span>4 dietary variations</span>
+            <span>6 dietary variations</span>
           </div>
         </div>
       </section>
@@ -56,25 +56,38 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="font-serif text-4xl font-bold mb-4">A pack for every trail</h2>
-            <p className="text-muted-foreground text-lg">Choose from our four core dietary variations, built to keep you moving regardless of your requirements.</p>
+            <p className="text-muted-foreground text-lg">Six dietary variations, built to keep you moving regardless of your needs or restrictions.</p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: 'Standard', desc: 'The balanced classic. High carb, high protein.', price: 10 },
-              { title: 'High Protein', desc: 'Extra recovery for demanding days.', price: 12 },
-              { title: 'Keto', desc: 'Fat-adapted fuel without the crash.', price: 13 },
-              { title: 'Coeliac', desc: 'Certified gluten-free energy.', price: 12 },
-            ].map((pack) => (
-              <Link key={pack.title} href={`/shop?variation=${pack.title.toLowerCase().replace(' ', '-')}`} className="group block">
-                <div className="bg-card border border-border p-8 h-full flex flex-col transition-all hover:border-primary/50 hover:shadow-lg rounded-2xl relative overflow-hidden">
-                  <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {([
+              { key: 'standard',           label: 'Standard',      tag: 'Balanced macros',         icon: '⚖️', desc: 'The balanced classic. Reliable macros for any kind of day out.',        from: 10 },
+              { key: 'high-protein',       label: 'High Protein',  tag: '40%+ protein',            icon: '💪', desc: 'Extra protein for hard days. Formulated for athletes and heavy work.',  from: 12 },
+              { key: 'keto',               label: 'Keto',          tag: '<20g net carbs',          icon: '🥑', desc: 'Fat-adapted fuel without the crash. Low carb, high performance.',       from: 13 },
+              { key: 'coeliac',            label: 'Coeliac',       tag: 'Certified gluten-free',   icon: '🌾', desc: 'Certified gluten-free. No compromise on safety or taste.',              from: 12 },
+              { key: 'lactose-intolerant', label: 'Lactose Free',  tag: 'Completely dairy-free',   icon: '🥛', desc: 'All the nutrition, none of the dairy. Fully lactose-free rations.',      from: 11 },
+              { key: 'vegan',              label: 'Vegan',         tag: '100% plant-based',        icon: '🌱', desc: 'Entirely plant-based field rations. No animal products, no compromise.', from: 11 },
+            ] as const).map((pack) => (
+              <Link key={pack.key} href={`/shop/6h-${pack.key}`} className="group block">
+                <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-primary/40 hover:shadow-md transition-all">
+                  <div className="aspect-[16/9] bg-muted/40 flex flex-col items-center justify-center text-muted-foreground gap-2">
+                    <span className="text-5xl">{pack.icon}</span>
+                    <span className="font-serif text-xs tracking-wide opacity-50">Fieldfare</span>
                   </div>
-                  <h3 className="font-serif text-2xl font-bold mb-3">{pack.title}</h3>
-                  <p className="text-muted-foreground flex-grow mb-8">{pack.desc}</p>
-                  <div className="mt-auto">
-                    <span className="text-sm font-medium uppercase tracking-wider text-primary">From €{pack.price}</span>
+                  <div className="p-5 flex flex-col gap-3 flex-grow">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-widest font-semibold text-primary font-sans">{pack.tag}</span>
+                      <h3 className="font-serif text-xl font-bold mt-0.5">{pack.label}</h3>
+                      <p className="text-sm text-muted-foreground font-sans mt-1 leading-snug line-clamp-2">{pack.desc}</p>
+                    </div>
+                    <div className="mt-auto pt-3 border-t border-border/60 flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground font-sans">
+                        From <span className="font-semibold text-foreground font-serif">€{pack.from}.00</span>
+                      </span>
+                      <span className="text-sm font-sans text-primary group-hover:underline underline-offset-4 transition-all">
+                        Choose packs →
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>
