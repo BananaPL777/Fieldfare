@@ -199,12 +199,17 @@ export default function ProductDetail() {
                   <button
                     key={s.key}
                     onClick={() => handleSizeChange(s.key)}
-                    className={`flex flex-col items-start px-4 py-2.5 rounded-xl border text-sm font-sans transition-all ${
+                    className={`relative flex flex-col items-start px-4 py-2.5 rounded-xl border text-sm font-sans transition-all ${
                       selectedSize === s.key
                         ? 'bg-primary text-primary-foreground border-primary shadow-sm'
                         : 'bg-background border-border hover:border-primary/40'
                     }`}
                   >
+                    {s.key === '30day' && (
+                      <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-green-600 text-white text-[10px] font-semibold font-sans px-2 py-0.5 rounded-full whitespace-nowrap">
+                        Best value
+                      </span>
+                    )}
                     <span className="font-semibold">{s.label}</span>
                     <span className={`text-xs mt-0.5 ${selectedSize === s.key ? 'text-primary-foreground/75' : 'text-muted-foreground'}`}>
                       {s.sub}
