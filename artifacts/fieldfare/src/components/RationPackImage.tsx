@@ -247,18 +247,12 @@ export default function RationPackImage({ size, variation, kcal }: Props) {
           NET WT {s.weight}
         </text>
 
-        {/* Icon labels row */}
-        <text x="148" y="315"
+        {/* Shelf life note */}
+        <text x="200" y="315"
           textAnchor="middle"
           fontFamily="Arial, Helvetica, sans-serif"
           fontSize="6.5" fill="#9a9888">
-          💧 WATERPROOF
-        </text>
-        <text x="254" y="315"
-          textAnchor="middle"
-          fontFamily="Arial, Helvetica, sans-serif"
-          fontSize="6.5" fill="#9a9888">
-          ⏱ 5-YR SHELF LIFE
+          ⏱ 5-YEAR SHELF LIFE
         </text>
 
         {/* Decorative barcode strip */}

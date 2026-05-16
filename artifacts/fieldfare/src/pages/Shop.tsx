@@ -5,49 +5,55 @@ const DIETS = [
     key: 'standard',
     label: 'Standard',
     tag: 'Balanced macros',
-    icon: '⚖️',
-    description: 'A complete, balanced ration covering every macro. The everyday workhorse for field use.',
+    desc: 'A complete, balanced ration covering every macro. The everyday workhorse for field use.',
     from: 10,
+    photo: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#4a6741',
   },
   {
     key: 'high-protein',
     label: 'High Protein',
     tag: '40%+ protein',
-    icon: '💪',
-    description: 'High-output days demand more protein. Formulated for athletes, hunters, and heavy work.',
+    desc: 'High-output days demand more protein. Formulated for athletes, hunters, and heavy work.',
     from: 12,
+    photo: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#7a2e20',
   },
   {
     key: 'keto',
     label: 'Keto',
     tag: '<20g net carbs',
-    icon: '🥑',
-    description: 'Low-carb, high-fat field nutrition for those running on ketones in and out of the wild.',
+    desc: 'Low-carb, high-fat field nutrition for those running on ketones in and out of the wild.',
     from: 13,
+    photo: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#2a2a2a',
   },
   {
     key: 'coeliac',
     label: 'Coeliac',
     tag: 'Certified gluten-free',
-    icon: '🌾',
-    description: 'Fully certified gluten-free. No compromise on safety or taste for coeliac adventurers.',
+    desc: 'Fully certified gluten-free. No compromise on safety or taste for coeliac adventurers.',
     from: 12,
+    photo: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#9a6e28',
   },
   {
     key: 'lactose-intolerant',
     label: 'Lactose Free',
     tag: 'Completely dairy-free',
-    icon: '🥛',
-    description: 'All the nutrition, none of the dairy. Formulated for those with lactose intolerance.',
+    desc: 'All the nutrition, none of the dairy. Formulated for those with lactose intolerance.',
     from: 11,
+    photo: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#3a5a78',
   },
   {
     key: 'vegan',
     label: 'Vegan',
     tag: '100% plant-based',
-    icon: '🌱',
-    description: 'Entirely plant-based field rations. No animal products, no compromise on calories.',
+    desc: 'Entirely plant-based field rations. No animal products, no compromise on calories.',
     from: 11,
+    photo: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+    photoBg: '#2e6a3a',
   },
 ] as const;
 
@@ -65,9 +71,19 @@ export default function Shop() {
         {DIETS.map((diet) => (
           <Link key={diet.key} href={`/shop/6h-${diet.key}`} className="group block">
             <div className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col h-full hover:border-primary/40 hover:shadow-md transition-all">
-              <div className="aspect-[16/9] bg-muted/40 flex flex-col items-center justify-center text-muted-foreground gap-2">
-                <span className="text-5xl">{diet.icon}</span>
-                <span className="font-serif text-xs tracking-wide opacity-50">Fieldfare</span>
+
+              {/* Photo */}
+              <div
+                className="aspect-[16/9] overflow-hidden relative"
+                style={{ backgroundColor: diet.photoBg }}
+              >
+                <img
+                  src={diet.photo}
+                  alt={diet.label}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
 
               <div className="p-5 flex flex-col gap-3 flex-grow">
@@ -77,7 +93,7 @@ export default function Shop() {
                   </span>
                   <h3 className="font-serif text-xl font-bold mt-0.5">{diet.label}</h3>
                   <p className="text-sm text-muted-foreground font-sans mt-1 leading-snug line-clamp-2">
-                    {diet.description}
+                    {diet.desc}
                   </p>
                 </div>
 

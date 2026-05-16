@@ -61,16 +61,26 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {([
-              { key: 'standard',           label: 'Standard',      tag: 'Balanced macros',       icon: '⚖️', from: 10 },
-              { key: 'high-protein',       label: 'High Protein',  tag: '40%+ protein',          icon: '💪', from: 12 },
-              { key: 'keto',               label: 'Keto',          tag: '<20g net carbs',        icon: '🥑', from: 13 },
-              { key: 'coeliac',            label: 'Coeliac',       tag: 'Certified gluten-free', icon: '🌾', from: 12 },
-              { key: 'lactose-intolerant', label: 'Lactose Free',  tag: 'Dairy-free',            icon: '🥛', from: 11 },
-              { key: 'vegan',              label: 'Vegan',         tag: '100% plant-based',      icon: '🌱', from: 11 },
+              { key: 'standard',           label: 'Standard',      tag: 'Balanced macros',       from: 10,  photo: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=120&q=70', bg: '#4a6741' },
+              { key: 'high-protein',       label: 'High Protein',  tag: '40%+ protein',          from: 12,  photo: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=120&q=70', bg: '#7a2e20' },
+              { key: 'keto',               label: 'Keto',          tag: '<20g net carbs',        from: 13,  photo: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=120&q=70', bg: '#2a2a2a' },
+              { key: 'coeliac',            label: 'Coeliac',       tag: 'Certified gluten-free', from: 12,  photo: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=120&q=70', bg: '#9a6e28' },
+              { key: 'lactose-intolerant', label: 'Lactose Free',  tag: 'Dairy-free',            from: 11,  photo: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=120&q=70', bg: '#3a5a78' },
+              { key: 'vegan',              label: 'Vegan',         tag: '100% plant-based',      from: 11,  photo: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=120&q=70', bg: '#2e6a3a' },
             ] as const).map((pack) => (
               <Link key={pack.key} href={`/shop/6h-${pack.key}`} className="group block">
-                <div className="bg-card border border-border rounded-xl px-5 py-4 flex items-center gap-4 hover:border-primary/40 hover:shadow-sm transition-all">
-                  <span className="text-3xl flex-shrink-0">{pack.icon}</span>
+                <div className="bg-card border border-border rounded-xl px-4 py-3 flex items-center gap-3.5 hover:border-primary/40 hover:shadow-sm transition-all">
+                  <div
+                    className="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0"
+                    style={{ backgroundColor: pack.bg }}
+                  >
+                    <img
+                      src={pack.photo}
+                      alt={pack.label}
+                      className="w-full h-full object-cover"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                  </div>
                   <div className="flex-grow min-w-0">
                     <div className="font-serif font-bold text-base leading-tight">{pack.label}</div>
                     <div className="text-xs text-muted-foreground font-sans mt-0.5">{pack.tag} · from <span className="font-semibold text-foreground">€{pack.from}</span></div>
